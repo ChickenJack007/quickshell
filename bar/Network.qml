@@ -27,7 +27,7 @@ RowLayout {
 
     Text {
 	text: root.icon
-	color: Networking.wifiEnabled ? !root.active ? "#f38ba8" : "#cdd6f4" : eactive ? "#cdd6f4" : "#9399b2"
+	color: Networking.wifiEnabled ? !root.active ? colors.palette.error40 : colors.md3.primary_fixed : eactive ? colors.md3.primary_fixed : colors.md3.outline
 	font {
 	    family: "JetBrainsMono Nerd Font Propo"
 	    pixelSize: 12

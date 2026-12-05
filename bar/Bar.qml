@@ -6,6 +6,8 @@ import QtQuick.Layouts
 import Quickshell.Widgets
 import QtQuick.Controls
 
+import "../config.js" as Config
+
 Scope {
     id: root
     property bool barVisible: true
@@ -31,7 +33,10 @@ Scope {
 	    color: "transparent"
 	    Rectangle {
 		anchors.fill: parent
-		color: "#d01e1e2e"
+		//color: "#d01e1e2e"
+		//color: Config.colors.bg
+		color: colors.md3.background
+		opacity: 0.85
 		RowLayout {
 		    anchors.fill: parent
 		    anchors.leftMargin: 10

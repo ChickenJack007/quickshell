@@ -86,8 +86,9 @@ Scope {
 	    width: 700
 	    height: 500
 	    radius: 4
-	    color: "#d01e1e2e"
-	    border.color: "#89b4fa"
+	    color: colors.md3.background
+	    opacity: 0.80
+	    border.color: colors.md3.primary
 	    border.width: 1
 
 	    ColumnLayout {
@@ -108,8 +109,8 @@ Scope {
 		    Layout.fillWidth: true
 		    height: 44
 		    radius: 6
-		    color: "#98181825"
-		    border.color: "#b889b4fa"
+		    color: colors.md3.surface
+		    border.color: colors.md3.primary_container
 		    border.width: 1
 
 		    RowLayout {
@@ -120,7 +121,7 @@ Scope {
 
 			Text {
 			    text: " "
-			    color: "#70cdd6f4"
+			    color: colors.md3.outline
 			    font.pixelSize: 12
 			    Layout.alignment: Qt.AlignVCenter
 			}
@@ -129,20 +130,20 @@ Scope {
 			    id: searchInput
 			    Layout.fillWidth: true
 			    Layout.alignment: Qt.AlignVCenter
-			    color: "#cdd6f4"
+			    color: colors.md3.primary_fixed
 			    font.pixelSize: 13
 			    clip: true
 			    focus: true
 			    Accessible.role: Accessible.EditableText
 			    Accessible.name: "Search applications"
 
-			    Text {
-				anchors.fill: parent
-				text: "Search..."
-				color:"#313244"
-				visible: !parent.text && !parent.activeFocus
-				Layout.alignment: Text.AlignVCenter
-			    }
+			    //Text {
+			    //    anchors.fill: parent
+			    //    text: "Search..."
+			    //    color:"#313244"
+			    //    visible: !parent.text && !parent.activeFocus
+			    //    Layout.alignment: Text.AlignVCenter
+			    //}
 
 			    onTextChanged: root.selectedIndex = text === "" ? -1 : 0
 
@@ -179,7 +180,7 @@ Scope {
 		//Results count
 		Text {
 		    text: resultsList.count + " application" + (resultsList.count !== 1 ? "s" : "")
-		    color: "#c8cdd6f4"
+		    color: colors.md3.primary_fixed
 		    font.pixelSize: 10
 		}
 
@@ -198,14 +199,15 @@ Scope {
 
 		    highlight: Rectangle {
 			radius: 6
-			color: "#887f849c"
+			color: colors.md3.outline
+			opacity: 0.75
 			visible: root.selectedIndex >= 0
 
 			Rectangle {
 			    width: 3
 			    height: 24
 			    radius: 2
-			    color: "#89b4fa"
+			    color: colors.md3.primary 
 			    anchors.left: parent.left
 			    anchors.leftMargin: 2
 			    anchors.verticalCenter: parent.virticalCenter
@@ -247,7 +249,7 @@ Scope {
 				Text {
 				    anchors.centerIn: parent
 				    text: ""
-				    color: "#cdd6f4"
+				    color: colors.md3.primary_fixed 
 				    font.pixelSize: 20
 				    visible: (delegateRoot.modelData.icon ?? "") === ""
 				}
@@ -261,7 +263,7 @@ Scope {
 
 				Text {
 				    text: delegateRoot.modelData.name ?? ""
-				    color: root.selectedIndex === delegateRoot.index ? "#cdd6f4" : "#78cdd6f4"
+				    color: root.selectedIndex === delegateRoot.index ? colors.md3.primary_fixed : colors.md3.primary_fixed_dim
 				    font.pixelSize: 12
 				    elide: Text.ElideRight
 				    Layout.fillWidth: true
@@ -269,7 +271,7 @@ Scope {
 
 				Text {
 				    text: delegateRoot.modelData.genericName ?? delegateRoot.modelData.comment ?? ""
-				    color: "#313244"
+				    color: colors.md3.outline
 				    font.pixelSize: 10
 				    elide: Text.ElideRight
 				    Layout.fillWidth: true
@@ -290,7 +292,7 @@ Scope {
 		    Text {
 			anchors.centerIn: parent
 			text: "No apps"
-			color: "#313244"
+			color: colors.md3.primary
 			font.pixelSize: 13
 			visible: resultsList.count === 0 &searchInput !== ""
 		    }

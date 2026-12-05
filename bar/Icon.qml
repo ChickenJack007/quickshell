@@ -10,7 +10,8 @@ Rectangle {
     Text {
 	anchors.centerIn: parent
         text: "󰣇"
-        color: "#cdd6f4"
+        //color: "#cdd6f4"
+	color: colors.md3.primary_fixed
         font {
 	   family: "SF Pro Display"
 	   //letterSpacing: 

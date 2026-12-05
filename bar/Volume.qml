@@ -25,7 +25,7 @@ RowLayout {
 
     Text {
 	text: root.icon
-	color: "#cdd6f4"
+	color: colors.md3.primary_fixed
 	font {
 	    family: "JetBrainsMono Nerd Font Propo"
 	    pixelSize: 13
@@ -35,10 +35,10 @@ RowLayout {
     Text {
 	text: {
 	    if (!root.ready) return "-"
-	    if (root.muted) return "Muted"
+	    if (root.muted) return "0%"
 	    return root.vol + "%"
 	}
-	color: root.muted ? "#f398ba" : "#cdd6f4"
+	color: root.muted ? colors.palette.error35 : colors.md3.primary_fixed
 	font {
 	    family: "SF Pro Display"
 	    pixelSize: 13

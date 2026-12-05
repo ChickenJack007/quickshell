@@ -18,7 +18,7 @@ RowLayout {
 	    implicitWidth: label.implicitWidth + 10
 	    implicitHeight: 18
 	    radius: 3
-	    color: wsButton.ws ? "#d0313244" : "#a011111b"
+	    color: wsButton.ws ? colors.md3.inverse_on_surface : colors.md3.surface
 
 	    Behavior on color {
 		ColorAnimation { duration: 150 }
@@ -28,7 +28,7 @@ RowLayout {
 		id: label
 		anchors.centerIn: parent
 		text: wsButton.isActive ? "󰧨" : "󰇄"
-		color: wsButton.ws ? "#e0cdd6f4" : "#a09399b2"
+		color: wsButton.ws ? colors.md3.primary_fixed : colors.md3.surface_bright
 
 		font {
 		    family: "SF Pro Display"

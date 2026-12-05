@@ -118,7 +118,8 @@ Scope {
 		anchors.bottomMargin: 25
 
 		Behavior on opacity { NumberAnimation { duration: 150}}
-		color: "#801e1e2e"
+		color: colors.md3.background
+		opacity: 0.7
 
 		RowLayout {
 		    anchors {
@@ -139,7 +140,7 @@ Scope {
               		  	if (root.vol < 0.66) return "󰖀";
               		  	return "󰕾";
 			    }
-			    color: "#cdd6f4"
+			    color: colors.md3.primary_fixed
 			    font.pixelSize: 14
 			    Layout.alignment: Qt.AlignHCenter
 			}
@@ -149,7 +150,7 @@ Scope {
 
 			    implicitHeight: 8
 			    radius: 20
-			    color: "#6011111b"
+			    color: colors.md3.surface
 			    clip: true
 
 			    Rectangle {
@@ -161,7 +162,7 @@ Scope {
 				}
 				width: Math.max(0, (parent.width -4) * Math.max(0, Math.min(1, root.volMuted ? 0 : root.vol)))
 				radius: 3
-				color: "#89b4fa"
+				color: colors.md3.primary
 
 				//implicitWidth: parent.width * (Pipewire.defaultAudioSink?.audio.volume ?? 0)
 				//radius: parent.radius
@@ -170,7 +171,7 @@ Scope {
 			}
 			Text{
 			    text: root.volMuted ? "0%" : Math.round(root.vol * 100) + "%"
-			    color: "#cdd6f4"
+			    color: colors.md3.primary_fixed
 			    font.pixelSize: 10
 			    Layout.alignment: Qt.AlignHCenter
 			}
@@ -184,7 +185,8 @@ Scope {
 		anchors.topMargin: 25
 
 		Behavior on opacity { NumberAnimation { duration: 150}}
-		color: "#801e1e2e"
+		color: colors.md3.background
+		opacity: 0.75
 
 		RowLayout {
 		    anchors {
@@ -202,7 +204,7 @@ Scope {
 			    text: {
               		  	return "󰃠";
 			    }
-			    color: "#cdd6f4"
+			    color: colors.md3.primary_fixed
 			    font.pixelSize: 12
 			    Layout.alignment: Qt.AlignHCenter
 			}
@@ -212,7 +214,7 @@ Scope {
 
 			    implicitHeight: 8
 			    radius: 20
-			    color: "#6011111b"
+			    color: colors.md3.surface
 			    clip: true
 
 			    Rectangle {
@@ -224,7 +226,7 @@ Scope {
 				}
 				width: Math.max(0, (parent.width -4) * Math.max(0, Math.min(1, root.brightness)))
 				radius: 3
-				color: "#fab387"
+				color: colors.md3.tertiary
 
 				//implicitWidth: parent.width * (Pipewire.defaultAudioSink?.audio.volume ?? 0)
 				//radius: parent.radius
@@ -232,8 +234,9 @@ Scope {
 			    }
 			}
 			Text{
-			    text: root.volMuted ? "0%" : Math.round(root.brightness * 100) + "%"
-			    color: "#cdd6f4"
+			    //text: root.volMuted ? "0%" : Math.round(root.brightness * 100) + "%"
+			    text: Math.round(root.brightness * 100) + "%"
+			    color: colors.md3.primary_fixed
 			    font.pixelSize: 10
 			    Layout.alignment: Qt.AlignHCenter
 			}

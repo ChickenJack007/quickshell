@@ -5,7 +5,7 @@ import Quickshell.Services.Notifications
 import QtQuick
 import QtQuick.Layouts
 
-import "./config.js" as Config
+import "../config.js" as Config
 
 Scope {
     id: root
@@ -23,6 +23,8 @@ Scope {
 	        body: n.body,
 	        appName: n.appName,
 	        urgency: n.urgency,
+		image: n.image,
+		appIcon: n.appIcon,
 	        time: Qt.formatDateTime(new Date(), "HH:MM")
 	    })
 	    n.tracked = true
@@ -39,15 +41,23 @@ Scope {
 	function show(): void { server.centerOpen = true }
 	function hide(): void { server.centerOpen = false }
     }
+    Variants {
+	model: Quickshell.screens
+
 
 
     //single notification
     PanelWindow {
+
+	required property var modelData
+	screen: modelData
 	anchors { top:true; right:true }
 	margins { top: 32; right: 7}
 	implicitWidth: 350
 	implicitHeight: Math.max(1, column.implicitHeight)
 	color: "transparent"
+	WlrLayershell.layer: WlrLayer.Overlay
+	WlrLayershell.namespace: "qs-notification"
 
 	exclusionMode: ExclusionMode.Ignore
 
@@ -64,8 +74,7 @@ Scope {
 
 		    Timer {
 			running: card.modelData.urgency !== NotificationUrgency.Critical
-			//interval: Config.notifications.timeout
-			interval: 5000
+			interval: 2000
 			onTriggered: card.modelData.dismiss()
 		    }
 
@@ -73,9 +82,11 @@ Scope {
 		    Layout.preferredHeight: layout.implicitHeight + 20
 		    //Layout.preferredHeight: 60
 		    radius: 4
-		    color: Config.colors.base
+		    //color: Config.colors.bg
+		    color: colors.md3.background
+		    opacity: 0.75
 		    border.width: 1
-		    border.color: modelData.urgency === NotificationUrgency.Critical ? Config.colors.red : Config.colors.blue
+		    border.color: modelData.urgency === NotificationUrgency.Critical ? colors.palette.error60 : colors.md3.primary
 
 		    RowLayout {
 			id: layout
@@ -99,7 +110,7 @@ Scope {
 			    Text {
 				Layout.fillWidth: true
 				text: card.modelData.summary
-				color: Config.colors.text
+				color: colors.md3.primary_fixed
 				font.family: Config.bar.fontFamily
 				font.pixelSize: Config.bar.fontSize
 				font.bold: true
@@ -109,7 +120,7 @@ Scope {
 				Layout.fillWidth: true
 				visible: text !== ""
 				text: card.modelData.body
-				color: Config.colors.text
+				color: colors.md3.primary_fixed
 				font.family: Config.bar.fontFamily
 				font.pixelSize: Config.bar.fontSize - 1
 				wrapMode: Text.WordWrap
@@ -118,7 +129,7 @@ Scope {
 			    Text {
 				visible: model.appName !== ""
 				text: model.appName
-				color:Config.colors.surface1
+				color: colors.md3.inverse_on_surface
 				font.family: Config.bar.fontFamily
 				font.pixelSize: Config.bar.fontSize - 3
 			    }
@@ -133,6 +144,7 @@ Scope {
 	    }
 	}
     }
+    }
     //notification center
     PanelWindow {
 	id: center
@@ -140,6 +152,8 @@ Scope {
 	anchors { top:true; right:true }
 	margins { top: 32; right: 7}
 	exclusionMode: ExclusionMode.Ignore
+	WlrLayershell.layer: WlrLayer.Overlay
+	WlrLayershell.namespace: "qs-notification-center"
 
 	color: "transparent"
 	implicitWidth: 350
@@ -148,9 +162,10 @@ Scope {
 	Rectangle {
 	    anchors.fill: parent
 	    radius: 6
-	    color: Config.colors.base
+	    color: colors.md3.background
+	    opacity: 0.75
 	    border.width: 1
-	    border.color: Config.colors.blue
+	    border.color: colors.md3.primary
 
 	    ColumnLayout {
 		id: centerCol
@@ -163,7 +178,7 @@ Scope {
 		    Text {
 			Layout.fillWidth: true
 		    	text: "Notifications"
-		    	color: Config.colors.lavender
+		    	color: colors.md3.primary
 		    	font.family: Config.bar.fontFamily
 		    	font.pixelSize: Config.bar.fontSize + 2
 		    	font.bold: true
@@ -171,12 +186,12 @@ Scope {
 		    Text {
 			text: "Clear all"
 		    	visible: history.count > 0
-		    	color: Config.colors.red
+		    	color: colors.palette.error60
 		    	font.family: Config.bar.fontFamily
 		    	font.pixelSize: Config.bar.fontSize - 1
 		    	MouseArea {
 			    anchors.fill: parent
-			    onClicked: history.clear
+			    onClicked: history.clear()
 			}
 		    }
 		}
@@ -190,9 +205,10 @@ Scope {
 		    Layout.preferredHeight: layout.implicitHeight + 20
 		    //Layout.preferredHeight: 60
 		    radius: 4
-		    color: Config.colors.base
+		    color: colors.md3.background
+		    opacity: 0.75
 		    border.width: 1
-		    border.color: modelData.urgency === NotificationUrgency.Critical ? Config.colors.red : Config.colors.blue
+		    border.color: modelData.urgency === NotificationUrgency.Critical ? colors.palette.error60 : colors.md3.primary
 
 		    RowLayout {
 			id: layout
@@ -205,8 +221,8 @@ Scope {
 			    Layout.preferredWidth: 36
 			    Layout.alignment: Qt.AlignTop
 			    fillMode: Image.PreserveAspectFit
-			    visible: source.toString() !== ""
 			    source: centerCard.modelData.image || centerCard.modelData.appIcon || ""
+			    visible: source.toString() !== ""
 			}
 
 			ColumnLayout {
@@ -217,7 +233,7 @@ Scope {
 			    Text {
 				Layout.fillWidth: true
 				text: centerCard.modelData.summary
-				color: Config.colors.text
+				color: colors.md3.primary_fixed
 				font.family: Config.bar.fontFamily
 				font.pixelSize: Config.bar.fontSize
 				font.bold: true
@@ -227,7 +243,7 @@ Scope {
 				Layout.fillWidth: true
 				visible: text !== ""
 				text: centerCard.modelData.body
-				color: Config.colors.text
+				color: colors.md3.primary_fixed
 				font.family: Config.bar.fontFamily
 				font.pixelSize: Config.bar.fontSize - 1
 				wrapMode: Text.WordWrap
@@ -236,7 +252,7 @@ Scope {
 			    Text {
 				visible: model.appName !== ""
 				text: model.appName
-				color:Config.colors.surface1
+				color: colors.md3.inverse_on_surface
 				font.family: Config.bar.fontFamily
 				font.pixelSize: Config.bar.fontSize - 3
 			    }
@@ -248,21 +264,11 @@ Scope {
 			
 			    Text {
 		    	        text: model.time
-		    	        color: Config.colors.surface1
+		    	        color: colors.md3.inverse_on_surface
 		    	        font.family: Config.bar.fontFamily
 		    	        font.pixelSize: Config.bar.fontSize - 3
 
 		    	    }
-		    	    Text {
-			        text: "x"
-		                color:Config.colors.surface1
-		                font.family: Config.bar.fontFamily
-		                font.pixelSize: Config.bar.fontSize - 3
-		                MouseArea {
-		                    anchors.fill: parent
-		                    onClicked: history.remove(modelData)
-			        }
-			    }
 			}
 		    }
 

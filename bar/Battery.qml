@@ -19,7 +19,7 @@ RowLayout {
     }
     Text {
 	text: root.icon 
-	color: root.charging ? "#89b4fa" : root.level <= 15 ? "#f39ba8" : root.level <= 30 ? "#fab387" : "#a6e3a1"
+	color: root.charging ? colors.palette.tertiary70 : root.level <= 15 ? colors.palette.error60 : root.level <= 30 ? colors.palette.error80 : colors.palette.primary70
 
 	font {
 	    family: "JetBrainsMono Nerd Font Propo"
@@ -28,10 +28,12 @@ RowLayout {
     }
     Text {
 	text: root.level + "%"
-	color: "#cdd6f4"
+	//color: "#cdd6f4"
+	color: colors.md3.primary_fixed
 	font {
 	    family: "Ubuntu"
 	    pixelSize: 13
+	    //weight: 600
 	}
     }
 }
